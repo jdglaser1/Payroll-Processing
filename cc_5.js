@@ -20,6 +20,19 @@ function calculateBasePay(rate, hours){
      return baseHours * rate
  }
     
-console.log(calculateBasePay(11.50, 40))// Testing to see if this works
+console.log(calculateBasePay(11.50, 40))// Testing the base hour calculation to see if this works
+
+// Step 4 calculating overtime hours
+
+function calculateOvertimePay(rate, hours){
+    let overtimeHours = 0
+    if (hours > 40){
+        overtimeHours = hours - 40
+    }
+     return overtimeHours * (1.5 * rate)
+}
+console.log(calculateOvertimePay(11.50, 41)) //Testing the OT hours to see if it works
+
+
 
 
