@@ -33,6 +33,10 @@ function calculateOvertimePay(rate, hours){
 }
 console.log(calculateOvertimePay(11.50, 41)) //Testing the OT hours to see if it works
 
+// Step 5 calculating taxes
 
+function calculateTaxes(grossPay){
+    return grossPay * 0.15
+}
 
 
