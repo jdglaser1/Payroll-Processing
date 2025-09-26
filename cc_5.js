@@ -10,7 +10,6 @@ console.log(employeeObjects)
 // Step 3 calculating base pay
 
 function calculateBasePay(rate, hours){
-    let baseHours
     if (hours > 40){
         baseHours = 40
     } else {
@@ -19,7 +18,7 @@ function calculateBasePay(rate, hours){
      return baseHours * rate
  }
     
-console.log(calculateBasePay(11.50, 40))// Testing the base hour calculation to see if this works
+//console.log(calculateBasePay(11.50, 40)) // Testing the base hour calculation to see if this works
 
 // Step 4 calculating overtime hours
 
@@ -30,7 +29,7 @@ function calculateOvertimePay(rate, hours){
     }
      return overtimeHours * (1.5 * rate)
 }
-console.log(calculateOvertimePay(11.50, 41)) //Testing the OT hours to see if it works
+//console.log(calculateOvertimePay(11.50, 41)) //Testing the OT hours to see if it works
 
 // Step 5 calculating taxes
 
@@ -39,21 +38,23 @@ function calculateTaxes(grossPay){
     return grossPay * 0.15
 }
 
-
 // Step 6 payroll for employees
 function processPayroll(employee){
-    const basePay = calculateBasePay(employeeObjects.hourlyRate, employeeObjects.hoursWorked)
-    const overtimePay = calculateOvertimePay (employeeObjects.hourlyRate, employeeObjects.hoursWorked)
+    const basePay = calculateBasePay(employee.hourlyRate, employee.hoursWorked)
+    const overtimePay = calculateOvertimePay (employee.hourlyRate, employee.hoursWorked)
     const grossPay = overtimePay + basePay
     const netPay = grossPay - calculateTaxes(grossPay)
 
     return{
         name: employee.name,
-        basePay: basePay,
-        overtimePay: overtimePay,
-        grossPay: grossPay,
-        netPay: netPay,
+        basePay: basePay.toFixed(2),
+        overtimePay: overtimePay.toFixed(2),
+        grossPay: grossPay.toFixed(2),
+        netPay: netPay.toFixed(2),
     }
 
 }
-
+// step 7 looping through the objects
+for (let employee of employeeObjects){
+    console.log(processPayroll(employee))
+}
