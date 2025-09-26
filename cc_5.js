@@ -9,7 +9,6 @@ console.log(employeeObjects)
 
 // Step 3 calculating base pay
 
-
 function calculateBasePay(rate, hours){
     let baseHours
     if (hours > 40){
@@ -35,8 +34,26 @@ console.log(calculateOvertimePay(11.50, 41)) //Testing the OT hours to see if it
 
 // Step 5 calculating taxes
 
+//This calculates the total sales tax to be deducted later
 function calculateTaxes(grossPay){
     return grossPay * 0.15
 }
 
+
+// Step 6 payroll for employees
+function processPayroll(employee){
+    const basePay = calculateBasePay(employeeObjects.hourlyRate, employeeObjects.hoursWorked)
+    const overtimePay = calculateOvertimePay (employeeObjects.hourlyRate, employeeObjects.hoursWorked)
+    const grossPay = overtimePay + basePay
+    const netPay = grossPay - calculateTaxes(grossPay)
+
+    return{
+        name: employee.name,
+        basePay: basePay,
+        overtimePay: overtimePay,
+        grossPay: grossPay,
+        netPay: netPay,
+    }
+
+}
 
